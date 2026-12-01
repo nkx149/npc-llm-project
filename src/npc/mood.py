@@ -3,6 +3,10 @@ from enum import Enum
 import bisect
 import math
 
+#TODO
+# Implement overall NPC disposition
+# Implement mood decay
+
 
 class Tone(str, Enum):
     """Label the LLM assigns to the player's message."""
@@ -40,14 +44,14 @@ TONE_DELTA: dict[Tone, float] = {
 assert set(TONE_DELTA) == set(Tone), "every Tone needs a TONE_DELTA entry"
 
 
-def mood_change(mood: float, tone: Tone, delta: dict[Tone, float] = TONE_DELTA) -> float:
-    new_mood = max(MOOD_MIN, min(MOOD_MAX, mood + delta[tone]))
+def mood_change(mood_val: float, tone: Tone, delta: dict[Tone, float] = TONE_DELTA) -> float:
+    new_mood = max(MOOD_MIN, min(MOOD_MAX, mood_val + delta[tone]))
     return new_mood
 
 def mood_decay(mood:float, rate: float, baseline: float = 0.0) -> float:
     return baseline + (mood - baseline) * (1-rate)
 
-def return_mood_band(mood: float) -> MoodBand:
+def bisect_mood_band(mood: float) -> MoodBand:
     """
     Bisecting right returns number of values <= mood in array, 
     That would be the index number of the current mood band curerntly in MOOD_BANDS
@@ -55,7 +59,7 @@ def return_mood_band(mood: float) -> MoodBand:
     return MOOD_BANDS[bisect.bisect(MOOD_BAND_BOUNDS, mood)]
 
 
-def band(mood: float, currentBand: MoodBand) -> MoodBand:
+def return_mood_band(mood: float, currentBand: MoodBand) -> MoodBand:
     """Map an integer mood (MOOD_MIN..MOOD_MAX) to its MoodBand."""
     HYSTERESIS_CONSTANT = 1.0
     i = MOOD_BANDS.index(currentBand)
@@ -72,13 +76,13 @@ def band(mood: float, currentBand: MoodBand) -> MoodBand:
     if low <= mood <= high:
         return currentBand
 
-    return return_mood_band(mood)
+    return bisect_mood_band(mood)
 
 
 
 
 if __name__ == "__main__":
     # Manual check: run from src/ with `python -m npc.mood`
-    mood_band = band(2.9, currentBand=MoodBand.neutral)
+    mood_band = return_mood_band(2.9, currentBand=MoodBand.neutral)
 
     print (mood_band)

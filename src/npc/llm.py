@@ -8,11 +8,16 @@ from functools import cache
 import ollama
 import yaml
 from pydantic import BaseModel
-
+from typing import TypeVar
 
 from .mood import Tone
 from .paths import RUNTIME_CONFIG_PATH
 
+
+T = TypeVar("T", bound=BaseModel)
+
+class SessionSummary(BaseModel):
+    summary: str
 
 class NPCTurnOutput(BaseModel):
     """Structured output for single-call mode: classify the player's tone and reply."""
@@ -42,18 +47,17 @@ def load_config(path: str | Path = RUNTIME_CONFIG_PATH) -> dict:
     }
 
 
-def chat(messages: list[dict], schema: type[BaseModel]) -> BaseModel:
+def chat(messages: list[dict], schema: type[T]) -> T:
     """Send `messages` to Ollama with `format=schema.model_json_schema()` and
     return the reply validated as `schema`.
 
     Schema-agnostic on purpose, so two-call mode only adds schemas, not new call code.
     """
-    # TODO: implement (ollama.chat + schema.model_validate_json)
 
     chat_response = ollama.chat(
         **load_config(),
         messages=messages,
-        format=schema.model_json_schema,
+        format=schema.model_json_schema(),
     )
     return schema.model_validate_json(chat_response.message.content)
 

@@ -1,6 +1,6 @@
 """Terminal frontend. Talks to npc.engine only.
 
-Run from src/: `python -m repl`
+Run from src/: `python -m simulation`
 """
 from npc.engine import NPCEngine
 
