@@ -25,7 +25,7 @@ class NPCState(BaseModel):
     persona_id: str
     mood_val: float = Field(default=0, ge=MOOD_MIN, le=MOOD_MAX)
     mood_band: MoodBand = Field(default=MoodBand.neutral)
-    history: list[Message] = Field(default_factory=list)
+    history: list[Message] = Field(default_factory=list)                                                                                                                          
     system_prompt: str | None = None
 
 

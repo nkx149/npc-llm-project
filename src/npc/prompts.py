@@ -63,7 +63,7 @@ def format_memory(memory: list[MemoryEntry]) -> str:
         lines.append(entry)
 
     return ("\n<past_conversations>\n These are your memories of past conversations with this player, oldest first.\n"
-            + "\n".join(lines) + "\n<past_conversations>\n"
+            + "\n".join(lines) + "\n</past_conversations>\n"
             )
 
 
@@ -87,7 +87,7 @@ def build_messages(state: NPCState, player_text: str) -> list[dict]:
     """
     return [
         {"role": "system", "content": state.system_prompt},
-        *[m.model_dump for m in state.history],
+        *[m.model_dump() for m in state.history],
         {"role": "user", "content": f"Your character's current mood toward's the player is: {MOOD_DESCRIPTIONS[state.mood_band]}"},
         {"role": "user", "content": player_text}
 

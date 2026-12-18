@@ -61,3 +61,7 @@ def chat(messages: list[dict], schema: type[T]) -> T:
     )
     return schema.model_validate_json(chat_response.message.content)
 
+def summarise_session():
+    
+    raise NotImplementedError
+
