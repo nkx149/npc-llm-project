@@ -8,7 +8,7 @@ run:
 # Defaults applied to every model; a model's own `options` override these
 shared_options:
   num_ctx: 8192
-  num_predict: 100
+  num_predict: 200
 
 shared_request:
   think: false                       # remove for a model if Ollama errors
