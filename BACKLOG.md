@@ -135,3 +135,11 @@ Last updated: 2026-12-01
 ## Done
 
 _Move finished items here with the date, e.g. `- [x] M0.2 · Mood value, weights, clamp (2026-12-03)`_
+
+
+# Backlog: NPC Engine
+
+- [] Include warmup LLM feature
+- [] Include option for parallel LLM to load multiple NPCs 
+- [] Finish up End and Load session features
+- [] Decide between JSON files as memory storage or use SQLite DB
